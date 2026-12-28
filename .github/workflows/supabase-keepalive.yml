@@ -2,8 +2,6 @@ name: Supabase keepalive
 
 on:
   schedule:
-    # Supabase pauses free projects with too little database activity over a
-    # week; two pings a week wasn't enough. Off the hour, when GitHub is less busy.
     - cron: "17 9 * * *"
   workflow_dispatch:
 
