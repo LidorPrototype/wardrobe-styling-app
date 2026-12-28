@@ -74,7 +74,7 @@ export function InvitePanel({
     <section className="flex flex-col gap-3 rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
       <div>
         <h2 className="font-medium text-zinc-950 dark:text-zinc-50">{t("title")}</h2>
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
           {finished ? t("finishedHint") : url || hasActiveLink ? t("activeHint") : t("noneHint")}
         </p>
       </div>
@@ -82,7 +82,7 @@ export function InvitePanel({
       <DisplayNameField locale={locale} initial={displayName} />
 
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {t(`errors.${error}`)}
         </p>
       )}
@@ -117,7 +117,7 @@ export function InvitePanel({
               type="button"
               onClick={revoke}
               disabled={pending}
-              className="rounded-md px-3 py-1.5 text-sm text-red-600 underline disabled:opacity-50"
+              className="rounded-md px-3 py-1.5 text-sm text-red-600 dark:text-red-400 underline disabled:opacity-50"
             >
               {t("revoke")}
             </button>

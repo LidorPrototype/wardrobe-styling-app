@@ -15,7 +15,7 @@ export function DeleteSuggestionButton({ action }: { action: () => Promise<void>
         if (!window.confirm(t("confirmDelete"))) return;
         startTransition(() => action());
       }}
-      className="text-xs text-red-600 underline disabled:opacity-50"
+      className="text-xs text-red-600 dark:text-red-400 underline disabled:opacity-50"
     >
       {t("delete")}
     </button>

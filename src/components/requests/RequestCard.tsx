@@ -35,7 +35,7 @@ export async function RequestCard({
         </h2>
         <RequestStatusBadge status={request.status} />
       </div>
-      <p className="text-sm text-zinc-500">
+      <p className="text-sm text-zinc-500 dark:text-zinc-400">
         {request.occasion ? tOccasion(request.occasion) : t("noOccasion")}
         {eventDate
           ? ` · ${format.dateTime(eventDate, {
@@ -45,7 +45,7 @@ export async function RequestCard({
             })}`
           : ""}
       </p>
-      {footer && <p className="text-xs text-zinc-500">{footer}</p>}
+      {footer && <p className="text-xs text-zinc-500 dark:text-zinc-400">{footer}</p>}
     </Link>
   );
 }

@@ -25,7 +25,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
     <div className="flex max-w-xl flex-col gap-8">
       <div>
         <h1 className="text-2xl font-semibold text-zinc-950 dark:text-zinc-50">{t("title")}</h1>
-        <p className="text-sm text-zinc-500">{t("intro")}</p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("intro")}</p>
       </div>
 
       <section className="flex flex-col gap-3">

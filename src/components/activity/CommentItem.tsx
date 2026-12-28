@@ -28,7 +28,7 @@ export function CommentItem({
     <li className={`flex flex-col gap-1 ${pending ? "opacity-50" : ""}`}>
       <div className="flex flex-wrap items-baseline gap-x-2 text-xs">
         <span className="font-medium text-zinc-800 dark:text-zinc-200">{author}</span>
-        <span className="text-zinc-500">{meta}</span>
+        <span className="text-zinc-500 dark:text-zinc-400">{meta}</span>
         {!editing && editAction && (
           <button type="button" onClick={() => setEditing(true)} className="text-zinc-600 underline dark:text-zinc-400">
             {t("edit")}
@@ -42,7 +42,7 @@ export function CommentItem({
               if (!window.confirm(t("confirmDelete"))) return;
               startTransition(() => deleteAction());
             }}
-            className="text-red-600 underline disabled:opacity-50"
+            className="text-red-600 dark:text-red-400 underline disabled:opacity-50"
           >
             {t("delete")}
           </button>

@@ -1,7 +1,7 @@
 import "server-only";
 
 import { createAdminClient } from "@/lib/supabase/admin";
-import { signImageUrls } from "@/lib/wardrobe/images";
+import { signThumbnailUrls } from "@/lib/wardrobe/images";
 import { guestSafeDisplayName } from "@/lib/profile/displayName";
 import type { Slot } from "@/lib/suggestions/rules";
 import type { Author } from "@/lib/activity/rules";
@@ -36,7 +36,7 @@ export async function loadRequestWardrobe(wardrobeId: string, keepIds: string[] 
     : query.eq("is_archived", false));
   if (error) throw new Error(`wardrobe lookup failed: ${error.message}`);
 
-  const urls = await signImageUrls(
+  const urls = await signThumbnailUrls(
     items.map((i) => i.image_path),
     admin,
   );
@@ -108,7 +108,7 @@ export async function listSuggestions(requestId: string): Promise<SuggestionView
     .returns<SuggestionRow[]>();
   if (error) throw new Error(`suggestion lookup failed: ${error.message}`);
 
-  const urls = await signImageUrls(
+  const urls = await signThumbnailUrls(
     data.flatMap((s) => s.outfit_suggestion_items.map((i) => i.clothing_items.image_path)),
     admin,
   );
@@ -222,6 +222,6 @@ export async function loadHeadPhotoUrl(ownerId: string): Promise<string | null> 
     .single();
   if (error) throw new Error(`profile lookup failed: ${error.message}`);
   if (!data.head_photo_path) return null;
-  const urls = await signImageUrls([data.head_photo_path], admin);
+  const urls = await signThumbnailUrls([data.head_photo_path], admin);
   return urls.get(data.head_photo_path) ?? null;
 }

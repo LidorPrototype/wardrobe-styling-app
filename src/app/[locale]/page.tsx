@@ -7,7 +7,7 @@ export default function Home() {
   const tAuth = useTranslations("auth");
 
   return (
-    <div className="relative flex flex-1 flex-col items-center justify-center bg-zinc-50 px-6 py-16 text-center dark:bg-black">
+    <main className="relative flex flex-1 flex-col items-center justify-center bg-zinc-50 px-6 py-16 text-center dark:bg-black">
       <div className="absolute top-6 end-6">
         <LanguageSwitcher />
       </div>
@@ -31,6 +31,6 @@ export default function Home() {
           {tAuth("signupButton")}
         </Link>
       </div>
-    </div>
+    </main>
   );
 }

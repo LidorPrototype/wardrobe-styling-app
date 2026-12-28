@@ -51,7 +51,7 @@ export async function SuggestionList({
 
   if (suggestions.length === 0) {
     return (
-      <p className="rounded-lg border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-500 dark:border-zinc-700">
+      <p className="rounded-lg border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-500 dark:text-zinc-400 dark:border-zinc-700">
         {t("none")}
       </p>
     );
@@ -106,7 +106,7 @@ export async function SuggestionList({
                       <h3 className="font-medium text-zinc-950 dark:text-zinc-50">{s.title ?? t("untitled")}</h3>
                       {status && <OutfitStatusBadge status={status} />}
                     </div>
-                    <p className="text-xs text-zinc-500">
+                    <p className="text-xs text-zinc-500 dark:text-zinc-400">
                       {s.author.kind === "guest"
                         ? t("byGuest", { name: s.author.nickname })
                         : s.author.name
@@ -140,7 +140,7 @@ export async function SuggestionList({
                   <ul className="flex min-w-40 flex-1 flex-col gap-1 text-sm">
                     {items.map((item) => (
                       <li key={item.itemId} className="flex gap-2">
-                        <span className="w-24 shrink-0 text-xs uppercase tracking-wide text-zinc-500">{tSlot(item.slot)}</span>
+                        <span className="w-24 shrink-0 text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">{tSlot(item.slot)}</span>
                         <span className="text-zinc-800 dark:text-zinc-200">{item.name}</span>
                       </li>
                     ))}

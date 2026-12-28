@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/lib/i18n/routing";
 import { requireUser } from "@/lib/auth/requireUser";
 import { createClient } from "@/lib/supabase/server";
-import { signImageUrls } from "@/lib/wardrobe/images";
+import { signThumbnailUrls } from "@/lib/wardrobe/images";
 import { ClothingCard } from "@/components/wardrobe/ClothingCard";
 import { ClothingFilters } from "@/components/wardrobe/ClothingFilters";
 
@@ -60,7 +60,7 @@ export default async function WardrobePage({
   if (itemsError) throw new Error(`wardrobe lookup failed: ${itemsError.message}`);
 
   const [urlMap, tagRows] = await Promise.all([
-    signImageUrls(rows.map((r) => r.image_path)),
+    signThumbnailUrls(rows.map((r) => r.image_path)),
     rows.length
       ? supabase
           .from("clothing_item_tags")
@@ -88,7 +88,7 @@ export default async function WardrobePage({
           <h1 className="text-2xl font-semibold text-zinc-950 dark:text-zinc-50">
             {t("title")}
           </h1>
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
             {t("itemCount", { count: rows.length })}
           </p>
         </div>
@@ -116,7 +116,7 @@ export default async function WardrobePage({
             {hasFilters ? t("noResults") : t("empty")}
           </p>
           {!hasFilters && (
-            <p className="mt-1 text-sm text-zinc-500">{t("emptyHint")}</p>
+            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{t("emptyHint")}</p>
           )}
         </div>
       ) : (

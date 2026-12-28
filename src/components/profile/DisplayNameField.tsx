@@ -53,11 +53,11 @@ export function DisplayNameField({ locale, initial }: { locale: string; initial:
       {status === "saved" ? (
         <span className="text-xs text-emerald-700 dark:text-emerald-400">{t("ownerNameSaved")}</span>
       ) : status !== "idle" ? (
-        <span role="alert" className="text-xs text-red-600">
+        <span role="alert" className="text-xs text-red-600 dark:text-red-400">
           {t(`errors.${status}`)}
         </span>
       ) : (
-        <span className="text-xs text-zinc-500">{t("ownerNameHint")}</span>
+        <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("ownerNameHint")}</span>
       )}
     </form>
   );

@@ -15,17 +15,19 @@ export function LanguageSwitcher() {
 
   return (
     <div className="flex items-center gap-2 text-sm">
-      <span className="text-zinc-500">{t("label")}:</span>
+      <span className="text-zinc-500 dark:text-zinc-400">{t("label")}:</span>
       {routing.locales.map((loc) => (
         <button
           key={loc}
           type="button"
+          lang={loc}
+          aria-current={loc === locale ? "true" : undefined}
           onClick={() => handleChange(loc)}
           disabled={loc === locale}
           className={
             loc === locale
               ? "font-semibold text-zinc-950 dark:text-zinc-50"
-              : "text-zinc-500 hover:text-zinc-950 dark:hover:text-zinc-50"
+              : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50"
           }
         >
           {t(loc)}

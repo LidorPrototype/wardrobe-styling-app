@@ -60,7 +60,7 @@ export function RequestForm({
   return (
     <form action={formAction} className="flex max-w-2xl flex-col gap-5">
       {state?.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {tErrors(state.error)}
         </p>
       )}
@@ -76,7 +76,7 @@ export function RequestForm({
           className={inputClass}
         />
         {err("title") && (
-          <span className="text-sm text-red-600">{err("title")}</span>
+          <span className="text-sm text-red-600 dark:text-red-400">{err("title")}</span>
         )}
       </label>
 
@@ -92,7 +92,7 @@ export function RequestForm({
         <label className="flex flex-col gap-1 text-sm">
           <span className="text-zinc-700 dark:text-zinc-300">
             {t("eventAt")}
-            <span className="ms-1 text-xs text-zinc-400">
+            <span className="ms-1 text-xs text-zinc-500 dark:text-zinc-400">
               ({tCommon("optional")})
             </span>
           </span>
@@ -103,7 +103,7 @@ export function RequestForm({
             className={inputClass}
           />
           {err("eventAt") && (
-            <span className="text-sm text-red-600">{err("eventAt")}</span>
+            <span className="text-sm text-red-600 dark:text-red-400">{err("eventAt")}</span>
           )}
         </label>
       </div>
@@ -111,7 +111,7 @@ export function RequestForm({
       <label className="flex flex-col gap-1 text-sm">
         <span className="text-zinc-700 dark:text-zinc-300">
           {t("notes")}
-          <span className="ms-1 text-xs text-zinc-400">
+          <span className="ms-1 text-xs text-zinc-500 dark:text-zinc-400">
             ({tCommon("optional")})
           </span>
         </span>
@@ -124,7 +124,7 @@ export function RequestForm({
           className={inputClass}
         />
         {err("notes") && (
-          <span className="text-sm text-red-600">{err("notes")}</span>
+          <span className="text-sm text-red-600 dark:text-red-400">{err("notes")}</span>
         )}
       </label>
 

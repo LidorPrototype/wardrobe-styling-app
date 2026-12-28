@@ -27,7 +27,7 @@ export async function ActivityFeed({ activity }: { activity: ActivityItem[] }) {
                 {a.detail}
               </span>
             )}
-            <span className="truncate text-xs text-zinc-500">
+            <span className="truncate text-xs text-zinc-500 dark:text-zinc-400">
               <bdi>{a.request.title}</bdi> · {format.relativeTime(new Date(a.at), now)}
             </span>
           </Link>

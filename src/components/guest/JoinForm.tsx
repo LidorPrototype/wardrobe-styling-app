@@ -22,11 +22,11 @@ export function JoinForm({ token, closed }: { token: string; closed: boolean }) 
         <h2 className="font-medium text-zinc-950 dark:text-zinc-50">
           {closed ? t("signBackInTitle") : t("joinTitle")}
         </h2>
-        <p className="text-sm text-zinc-500">{closed ? t("closedSignInHint") : t("joinHint")}</p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">{closed ? t("closedSignInHint") : t("joinHint")}</p>
       </div>
 
       {state?.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {t(`errors.${state.error}`)}
         </p>
       )}
@@ -55,7 +55,7 @@ export function JoinForm({ token, closed }: { token: string; closed: boolean }) 
           autoComplete="current-password"
           className={inputClass}
         />
-        <span className="text-xs text-zinc-500">{t("passphraseHint", { min: PASSPHRASE_MIN })}</span>
+        <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("passphraseHint", { min: PASSPHRASE_MIN })}</span>
       </label>
 
       <button

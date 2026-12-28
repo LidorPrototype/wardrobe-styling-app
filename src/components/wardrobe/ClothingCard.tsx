@@ -57,7 +57,7 @@ export async function ClothingCard({
           >
             {item.name}
           </Link>
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
             {tCategory(item.category)}
             {item.color ? ` · ${tColor(item.color)}` : ""}
           </p>

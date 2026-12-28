@@ -93,6 +93,7 @@ with `supabase db push` or the Supabase dashboard's SQL editor.
 | `pnpm lint` / `pnpm typecheck` | Lint / type-check |
 | `pnpm build` | Production build |
 | `pnpm sweep:storage` | List photos left behind by deleted accounts (`--apply` deletes them) |
+| `pnpm thumbnails:backfill` | Count photos without a thumbnail (`--apply` creates them) |
 
 ## Contributing
 

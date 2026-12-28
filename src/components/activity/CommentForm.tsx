@@ -32,7 +32,7 @@ export function CommentForm({
   return (
     <form ref={formRef} action={formAction} className="flex flex-col gap-2">
       {state?.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {t(`errors.${state.error}`)}
         </p>
       )}

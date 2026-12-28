@@ -24,7 +24,7 @@ export function GettingStarted({
     <section className="flex flex-col gap-3 rounded-lg border border-zinc-200 bg-zinc-50 p-5 dark:border-zinc-800 dark:bg-zinc-900">
       <div>
         <h2 className="font-medium text-zinc-950 dark:text-zinc-50">{t("startTitle")}</h2>
-        <p className="text-sm text-zinc-500">{t("startHint")}</p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("startHint")}</p>
       </div>
       <ol className="flex flex-col gap-2 text-sm">
         {steps.map((step, index) => (
@@ -40,7 +40,7 @@ export function GettingStarted({
               {step.done ? "✓" : index + 1}
             </span>
             {step.done ? (
-              <span className="text-zinc-500">
+              <span className="text-zinc-500 dark:text-zinc-400">
                 {t(`steps.${step.key}`)} <span className="sr-only">({t("stepDone")})</span>
               </span>
             ) : step.href ? (

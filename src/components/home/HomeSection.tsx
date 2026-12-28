@@ -27,7 +27,7 @@ export function HomeSection({
         )}
       </div>
       {empty ? (
-        <p className="rounded-lg border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-500 dark:border-zinc-700">
+        <p className="rounded-lg border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-500 dark:text-zinc-400 dark:border-zinc-700">
           {empty}
         </p>
       ) : (

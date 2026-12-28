@@ -42,7 +42,7 @@ export function OutfitFigure({
   const layout = arrangeFigure(items);
 
   return (
-    <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-2" aria-label={t("figureLabel")}>
+    <div role="group" className="grid grid-cols-[1fr_auto_1fr] items-start gap-2" aria-label={t("figureLabel")}>
       <div />
       <div className={`${s.head} relative justify-self-center overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700`}>
         {headUrl ? (

@@ -47,7 +47,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
             className="rounded-md border border-zinc-300 bg-white px-3 py-2 text-zinc-950 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
           />
           {state?.fieldErrors?.email && (
-            <span className="text-sm text-red-600">{t("emailInvalid")}</span>
+            <span className="text-sm text-red-600 dark:text-red-400">{t("emailInvalid")}</span>
           )}
         </label>
 
@@ -66,12 +66,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
             className="rounded-md border border-zinc-300 bg-white px-3 py-2 text-zinc-950 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50"
           />
           {state?.fieldErrors?.password && (
-            <span className="text-sm text-red-600">{t("passwordMin")}</span>
+            <span className="text-sm text-red-600 dark:text-red-400">{t("passwordMin")}</span>
           )}
         </label>
 
         {state?.error && (
-          <p className="text-sm text-red-600" role="alert">
+          <p className="text-sm text-red-600 dark:text-red-400" role="alert">
             {state.error}
           </p>
         )}

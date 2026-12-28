@@ -23,7 +23,7 @@ export function EntryGroupsForm({
   return (
     <form action={formAction} className="flex flex-col gap-3">
       {state?.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {t(`errors.${state.error}`)}
         </p>
       )}
@@ -33,7 +33,7 @@ export function EntryGroupsForm({
         </p>
       )}
       {groups.length === 0 ? (
-        <p className="text-sm text-zinc-500">{t("noGroupsYet")}</p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("noGroupsYet")}</p>
       ) : (
         <fieldset className="flex flex-wrap gap-2">
           <legend className="sr-only">{t("groupsLegend")}</legend>

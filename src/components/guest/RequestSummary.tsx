@@ -20,7 +20,7 @@ export async function RequestSummary({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
           {request.ownerName ? t("invitedBy", { name: request.ownerName }) : t("invitedTo")}
         </p>
         <h1 className="text-2xl font-semibold text-zinc-950 dark:text-zinc-50">{request.title}</h1>

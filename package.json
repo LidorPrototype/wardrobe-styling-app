@@ -9,6 +9,7 @@
     "lint": "eslint",
     "sweep:storage": "node --env-file=.env.local scripts/sweep-orphaned-storage.mts",
     "test": "vitest run",
+    "thumbnails:backfill": "node --env-file=.env.local scripts/backfill-thumbnails.mts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -18,6 +19,7 @@
     "next-intl": "^4.17.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {

@@ -31,13 +31,13 @@ export default async function GroupPage({ params }: { params: Promise<{ locale: 
         </Link>
         <h1 className="mt-2 text-2xl font-semibold text-zinc-950 dark:text-zinc-50">{group.name}</h1>
         {group.description && <p className="text-sm text-zinc-600 dark:text-zinc-400">{group.description}</p>}
-        <p className="text-sm text-zinc-500">{t("outfitCount", { count: group.entryCount })}</p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("outfitCount", { count: group.entryCount })}</p>
       </div>
 
       {entries.length === 0 ? (
         <div className="rounded-lg border border-dashed border-zinc-300 p-10 text-center dark:border-zinc-700">
           <p className="text-zinc-700 dark:text-zinc-300">{t("groupEmpty")}</p>
-          <p className="mt-1 text-sm text-zinc-500">{t("groupEmptyHint")}</p>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{t("groupEmptyHint")}</p>
         </div>
       ) : (
         <LibraryEntryGrid entries={entries} headUrl={headUrl} />

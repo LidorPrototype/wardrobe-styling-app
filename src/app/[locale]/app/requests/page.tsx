@@ -32,7 +32,7 @@ export default async function RequestsPage({
           <h1 className="text-2xl font-semibold text-zinc-950 dark:text-zinc-50">
             {t("title")}
           </h1>
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
             {t("requestCount", { count: rows.length })}
           </p>
         </div>
@@ -47,13 +47,13 @@ export default async function RequestsPage({
       {rows.length === 0 ? (
         <div className="rounded-lg border border-dashed border-zinc-300 p-10 text-center dark:border-zinc-700">
           <p className="text-zinc-700 dark:text-zinc-300">{t("empty")}</p>
-          <p className="mt-1 text-sm text-zinc-500">{t("emptyHint")}</p>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{t("emptyHint")}</p>
         </div>
       ) : (
         <div className="flex flex-col gap-8">
           {open.length > 0 && (
             <section className="flex flex-col gap-3">
-              <h2 className="text-sm font-medium uppercase tracking-wide text-zinc-500">
+              <h2 className="text-sm font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                 {t("openSection")}
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -66,7 +66,7 @@ export default async function RequestsPage({
 
           {finished.length > 0 && (
             <section className="flex flex-col gap-3">
-              <h2 className="text-sm font-medium uppercase tracking-wide text-zinc-500">
+              <h2 className="text-sm font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
                 {t("finishedSection")}
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">
