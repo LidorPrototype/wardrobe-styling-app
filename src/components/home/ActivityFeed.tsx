@@ -22,8 +22,9 @@ export async function ActivityFeed({ activity }: { activity: ActivityItem[] }) {
               })}
             </span>
             {a.detail && (
-              <span className="truncate text-sm text-zinc-600 dark:text-zinc-400">
-                <bdi>{a.detail}</bdi>
+              // Own direction, so long text is cut at its end; placed by the page's.
+              <span dir="auto" className="max-w-full self-start truncate text-sm text-zinc-600 dark:text-zinc-400">
+                {a.detail}
               </span>
             )}
             <span className="truncate text-xs text-zinc-500">
