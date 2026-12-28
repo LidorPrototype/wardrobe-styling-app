@@ -11,7 +11,13 @@ export type RequestCardRow = {
   status: string;
 };
 
-export async function RequestCard({ request }: { request: RequestCardRow }) {
+export async function RequestCard({
+  request,
+  footer,
+}: {
+  request: RequestCardRow;
+  footer?: React.ReactNode;
+}) {
   const t = await getTranslations("requests");
   const tOccasion = await getTranslations("enums.occasion");
   const format = await getFormatter();
@@ -39,6 +45,7 @@ export async function RequestCard({ request }: { request: RequestCardRow }) {
             })}`
           : ""}
       </p>
+      {footer && <p className="text-xs text-zinc-500">{footer}</p>}
     </Link>
   );
 }
