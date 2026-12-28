@@ -216,6 +216,24 @@ export async function setArchived(
   revalidatePath(`/${locale}/app/wardrobe`);
 }
 
+// How many outfit suggestions an item is in, and how many have nothing else:
+// deleting the item deletes those too (outfit_suggestion_items_delete_emptied).
+export async function countItemOutfits(locale: string, itemId: string): Promise<{ used: number; emptied: number }> {
+  await requireUser(locale);
+  const supabase = await createClient();
+  // RLS: only outfits on the owner's own requests are counted.
+  const { data, error } = await supabase
+    .from("outfit_suggestion_items")
+    .select("outfit_suggestions(outfit_suggestion_items(count))")
+    .eq("clothing_item_id", itemId)
+    .returns<{ outfit_suggestions: { outfit_suggestion_items: { count: number }[] } }[]>();
+  if (error) throw new Error(`outfit count failed: ${error.message}`);
+  return {
+    used: data.length,
+    emptied: data.filter((row) => row.outfit_suggestions.outfit_suggestion_items[0].count === 1).length,
+  };
+}
+
 export async function deleteClothingItem(locale: string, itemId: string) {
   await requireUser(locale);
   const supabase = await createClient();

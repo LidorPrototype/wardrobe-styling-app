@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Link, redirect } from "@/lib/i18n/routing";
 import { requireUser } from "@/lib/auth/requireUser";
 import { createClient } from "@/lib/supabase/server";
-import { createOwnerSuggestion } from "@/lib/actions/suggestions";
+import { saveOwnerSuggestion } from "@/lib/actions/suggestions";
 import { loadHeadPhotoUrl, loadRequestWardrobe } from "@/lib/suggestions/data";
 import { OutfitBuilder } from "@/components/suggestions/OutfitBuilder";
 import { BackArrow } from "@/components/layout/BackArrow";
@@ -54,7 +54,7 @@ export default async function OwnerSuggestPage({
       <OutfitBuilder
         items={items}
         headUrl={headUrl}
-        action={createOwnerSuggestion.bind(null, locale, requestId)}
+        action={saveOwnerSuggestion.bind(null, locale, requestId, null)}
         cancelHref={`/app/requests/${requestId}`}
       />
     </div>

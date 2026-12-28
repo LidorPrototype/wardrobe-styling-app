@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { redirect } from "@/lib/i18n/routing";
 import { getGuestSession } from "@/lib/guests/session";
-import { createGuestSuggestion } from "@/lib/actions/suggestions";
+import { saveGuestSuggestion } from "@/lib/actions/suggestions";
 import { loadHeadPhotoUrl, loadRequestWardrobe } from "@/lib/suggestions/data";
 import { GuestSignedOut } from "@/components/guest/GuestSignedOut";
 import { OutfitBuilder } from "@/components/suggestions/OutfitBuilder";
@@ -34,7 +34,7 @@ export default async function GuestSuggestPage({
       <OutfitBuilder
         items={items}
         headUrl={headUrl}
-        action={createGuestSuggestion.bind(null, locale, requestId)}
+        action={saveGuestSuggestion.bind(null, locale, requestId, null)}
         cancelHref={`/guest/request/${requestId}`}
       />
     </div>

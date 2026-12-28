@@ -7,7 +7,9 @@ import { requireUser } from "@/lib/auth/requireUser";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getGuestSession } from "@/lib/guests/session";
+import { loadOwnSuggestion, type SuggestionAuthor } from "@/lib/suggestions/data";
 import { SuggestionSchema, type SuggestionInput } from "@/lib/suggestions/rules";
+import { isUuid } from "@/lib/validation/ids";
 
 // On error, the typed title and notes come back so the builder can refill them
 // after React resets the form (the picked items live in component state).
@@ -30,75 +32,89 @@ function parseForm(formData: FormData) {
   });
 }
 
-// Archived items are hidden from the builder; a direct POST must not use them either.
-async function itemsAreAvailable(
-  client: SupabaseClient,
-  wardrobeId: string,
-  input: SuggestionInput,
-): Promise<boolean> {
-  const ids = input.items.map((i) => i.itemId);
-  const { data, error } = await client
+// Archived items are hidden from the builder; a direct POST must not use them
+// either, unless the outfit being edited already had them.
+async function itemsAreAvailable(wardrobeId: string, input: SuggestionInput, keepIds: string[]): Promise<boolean> {
+  const { data, error } = await createAdminClient()
     .from("clothing_items")
-    .select("id")
+    .select("id, is_archived")
     .eq("wardrobe_id", wardrobeId)
-    .eq("is_archived", false)
-    .in("id", ids);
+    .in(
+      "id",
+      input.items.map((i) => i.itemId),
+    );
   if (error) throw new Error(`item check failed: ${error.message}`);
-  return data.length === ids.length;
+  return data.length === input.items.length && data.every((i) => !i.is_archived || keepIds.includes(i.id));
 }
 
+// Creates a suggestion, or replaces the author's own when `suggestionId` is
+// set. The caller has checked who the author is and that the request is open.
 async function saveSuggestion(
   client: SupabaseClient,
-  requestId: string,
-  author: { guestIdentityId: string } | { ownerId: string },
-  input: SuggestionInput,
+  request: { id: string; wardrobe_id: string },
+  author: SuggestionAuthor,
+  suggestionId: string | null,
+  formData: FormData,
 ): Promise<SuggestionFormState> {
-  const { error } = await client.rpc("create_outfit_suggestion", {
-    p_request_id: requestId,
+  const parsed = parseForm(formData);
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  const input = parsed.data;
+
+  let keepIds: string[] = [];
+  if (suggestionId) {
+    const current = isUuid(suggestionId) ? await loadOwnSuggestion(request.id, suggestionId, author) : null;
+    if (!current) return { error: "suggestionGone" };
+    keepIds = current.items.map((i) => i.itemId);
+  }
+  if (!(await itemsAreAvailable(request.wardrobe_id, input, keepIds))) return { error: "invalidItem" };
+
+  const fields = {
+    p_request_id: request.id,
     p_guest_identity_id: "guestIdentityId" in author ? author.guestIdentityId : null,
     p_owner_id: "ownerId" in author ? author.ownerId : null,
     p_title: input.title ?? null,
     p_notes: input.notes ?? null,
     p_items: input.items.map((i, index) => ({ item_id: i.itemId, slot: i.slot, sort_order: index })),
-  });
+  };
+  // Browser roles can't run the update function, so an owner's edit also goes
+  // through the secret key; the function checks the author again.
+  const { error } = suggestionId
+    ? await createAdminClient().rpc("update_outfit_suggestion", { p_suggestion_id: suggestionId, ...fields })
+    : await client.rpc("create_outfit_suggestion", fields);
   if (!error) return undefined;
+  if (error.code === "P0002") return { error: "suggestionGone" };
   // check_violation: the request was finished in the meantime.
   return { error: error.code === "23514" ? "requestFinished" : "saveFailed" };
 }
 
-async function saveGuestSuggestion(
+async function saveAsGuest(
   locale: string,
   requestId: string,
-  _prev: SuggestionFormState,
+  suggestionId: string | null,
   formData: FormData,
 ): Promise<SuggestionFormState> {
   const session = await getGuestSession(requestId);
   if (!session) return { error: "notSignedIn" };
   if (session.request.status === "finished") return { error: "requestFinished" };
 
-  const parsed = parseForm(formData);
-  if (!parsed.success) return { error: parsed.error.issues[0].message };
-
-  const admin = createAdminClient();
-  if (!(await itemsAreAvailable(admin, session.request.wardrobe_id, parsed.data))) {
-    return { error: "invalidItem" };
-  }
-
-  const failed = await saveSuggestion(admin, requestId, { guestIdentityId: session.identityId }, parsed.data);
+  const author = { guestIdentityId: session.identityId };
+  const failed = await saveSuggestion(createAdminClient(), session.request, author, suggestionId, formData);
   if (failed) return failed;
 
+  revalidatePath(`/${locale}/guest/request/${requestId}`);
   redirect({ href: `/guest/request/${requestId}`, locale });
 }
 
-async function saveOwnerSuggestion(
+async function saveAsOwner(
   locale: string,
   requestId: string,
-  _prev: SuggestionFormState,
+  suggestionId: string | null,
   formData: FormData,
 ): Promise<SuggestionFormState> {
   const user = await requireUser(locale);
   const supabase = await createClient();
 
+  // RLS: another owner's request yields nothing.
   const { data: request } = await supabase
     .from("styling_requests")
     .select("id, status, wardrobe_id")
@@ -107,35 +123,32 @@ async function saveOwnerSuggestion(
   if (!request) return { error: "saveFailed" };
   if (request.status === "finished") return { error: "requestFinished" };
 
-  const parsed = parseForm(formData);
-  if (!parsed.success) return { error: parsed.error.issues[0].message };
-  if (!(await itemsAreAvailable(supabase, request.wardrobe_id, parsed.data))) {
-    return { error: "invalidItem" };
-  }
-
-  const failed = await saveSuggestion(supabase, requestId, { ownerId: user.id }, parsed.data);
+  const failed = await saveSuggestion(supabase, request, { ownerId: user.id }, suggestionId, formData);
   if (failed) return failed;
 
   revalidatePath(`/${locale}/app/requests/${requestId}`);
   redirect({ href: `/app/requests/${requestId}`, locale });
 }
 
-export async function createGuestSuggestion(
+// `suggestionId` null creates; otherwise it edits the author's own suggestion.
+export async function saveGuestSuggestion(
   locale: string,
   requestId: string,
-  prev: SuggestionFormState,
+  suggestionId: string | null,
+  _prev: SuggestionFormState,
   formData: FormData,
 ): Promise<SuggestionFormState> {
-  return keepTyped(formData, () => saveGuestSuggestion(locale, requestId, prev, formData));
+  return keepTyped(formData, () => saveAsGuest(locale, requestId, suggestionId, formData));
 }
 
-export async function createOwnerSuggestion(
+export async function saveOwnerSuggestion(
   locale: string,
   requestId: string,
-  prev: SuggestionFormState,
+  suggestionId: string | null,
+  _prev: SuggestionFormState,
   formData: FormData,
 ): Promise<SuggestionFormState> {
-  return keepTyped(formData, () => saveOwnerSuggestion(locale, requestId, prev, formData));
+  return keepTyped(formData, () => saveAsOwner(locale, requestId, suggestionId, formData));
 }
 
 export async function deleteGuestSuggestion(locale: string, requestId: string, suggestionId: string) {
