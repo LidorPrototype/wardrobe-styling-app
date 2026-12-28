@@ -34,6 +34,8 @@ fix: keep the email when a login fails
 | `revert` | revert | Undoes an earlier change | `revert: feat: invite links` | patch |
 
 An optional scope in parentheses narrows the area, e.g. `fix(guests): …`.
+Use the `security` scope for security changes, whatever their type:
+`fix(security): …`, `deps(security): …`, `docs(security): …`.
 
 ### Breaking changes
 
