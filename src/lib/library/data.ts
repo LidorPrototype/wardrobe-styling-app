@@ -81,10 +81,12 @@ async function toViews(rows: EntryRow[]): Promise<LibraryEntryView[]> {
 export async function listLibrary(filter: {
   status?: LibraryStatus | null;
   groupId?: string;
+  limit?: number;
 }): Promise<LibraryEntryView[]> {
   const supabase = await createClient();
   let query = supabase.from("outfit_library_entries").select(ENTRY_SELECT);
   if (filter.status) query = query.eq("status", filter.status);
+  if (filter.limit) query = query.limit(filter.limit);
   if (filter.groupId) {
     const { data: members, error } = await supabase
       .from("outfit_group_memberships")

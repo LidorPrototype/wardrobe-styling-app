@@ -40,12 +40,48 @@
     "passwordMin": "הסיסמה חייבת להכיל לפחות 8 תווים."
   },
   "app": {
-    "dashboardTitle": "לוח בקרה",
-    "defaultWardrobe": "ארון ברירת מחדל",
     "navWardrobe": "הארון",
     "navRequests": "בקשות",
     "navLibrary": "ספרייה",
-    "navProfile": "פרופיל"
+    "navProfile": "פרופיל",
+    "navLabel": "תפריט ראשי",
+    "openMenu": "פתיחת התפריט",
+    "closeMenu": "סגירת התפריט"
+  },
+  "home": {
+    "title": "דף הבית",
+    "greeting": "היי, {name}",
+    "addItem": "הוספת בגדים",
+    "newRequest": "בקשה חדשה",
+    "countsLabel": "הארון שלך במבט אחד",
+    "counts": {
+      "items": "בגדים",
+      "openRequests": "בקשות פתוחות",
+      "outfits": "לוקים שמורים",
+      "groups": "קבוצות"
+    },
+    "startTitle": "איך מתחילים",
+    "startHint": "שלושה צעדים לרעיונות הראשונים ללוק.",
+    "steps": {
+      "items": "הוספת בגדים לארון",
+      "request": "יצירת בקשת סטיילינג",
+      "invite": "שיתוף קישור ההזמנה עם חברים"
+    },
+    "stepDone": "בוצע",
+    "openRequests": "בקשות פתוחות",
+    "seeAll": "הצגת הכול",
+    "noOpenRequests": "אין כרגע בקשות פתוחות.",
+    "suggestionCount": "{count, plural, =0 {אין עדיין הצעות} one {הצעה אחת} other {# הצעות}}",
+    "activity": "מה חדש אצל החברים",
+    "noActivity": "הצעות, אהבתי ותגובות מהחברים יופיעו כאן.",
+    "activityKinds": {
+      "suggestion": "<name></name>: הצעה חדשה ללוק",
+      "like": "<name></name>: אהבתי על לוק",
+      "comment": "<name></name>: תגובה חדשה",
+      "joined": "<name></name>: הצטרפות לבקשה"
+    },
+    "recentOutfits": "לוקים אחרונים",
+    "noOutfits": "לוקים שבחרת, לבשת או סימנת כמועדפים יופיעו כאן."
   },
   "wardrobe": {
     "title": "הארון",

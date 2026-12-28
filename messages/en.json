@@ -40,12 +40,48 @@
     "passwordMin": "Password must be at least 8 characters."
   },
   "app": {
-    "dashboardTitle": "Dashboard",
-    "defaultWardrobe": "Default wardrobe",
     "navWardrobe": "Wardrobe",
     "navRequests": "Requests",
     "navLibrary": "Library",
-    "navProfile": "Profile"
+    "navProfile": "Profile",
+    "navLabel": "Main menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "home": {
+    "title": "Home",
+    "greeting": "Hi, {name}",
+    "addItem": "Add clothes",
+    "newRequest": "New request",
+    "countsLabel": "Your wardrobe at a glance",
+    "counts": {
+      "items": "Clothes",
+      "openRequests": "Open requests",
+      "outfits": "Saved outfits",
+      "groups": "Groups"
+    },
+    "startTitle": "Getting started",
+    "startHint": "Three steps to your first outfit ideas.",
+    "steps": {
+      "items": "Add some clothes to your wardrobe",
+      "request": "Create a styling request",
+      "invite": "Share its invite link with friends"
+    },
+    "stepDone": "done",
+    "openRequests": "Open requests",
+    "seeAll": "See all",
+    "noOpenRequests": "Nothing open right now.",
+    "suggestionCount": "{count, plural, =0 {No suggestions yet} one {# suggestion} other {# suggestions}}",
+    "activity": "What your friends did",
+    "noActivity": "Suggestions, likes and comments from your friends show up here.",
+    "activityKinds": {
+      "suggestion": "<name></name> suggested an outfit",
+      "like": "<name></name> liked an outfit",
+      "comment": "<name></name> commented",
+      "joined": "<name></name> joined"
+    },
+    "recentOutfits": "Recent outfits",
+    "noOutfits": "Outfits you choose, wear or favorite show up here."
   },
   "wardrobe": {
     "title": "Wardrobe",
