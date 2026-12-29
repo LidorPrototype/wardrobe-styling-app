@@ -14,19 +14,26 @@ export type BuilderItem = {
   id: string;
   name: string;
   category: string;
+  subcategory: string | null;
   color: string | null;
+  season: string | null;
+  formality: string | null;
   tags: string[];
   imageUrl: string | null;
 };
 
-export async function loadRequestWardrobe(wardrobeId: string): Promise<BuilderItem[]> {
+// `keepIds`: an outfit being edited keeps its items even if they've been
+// archived since.
+export async function loadRequestWardrobe(wardrobeId: string, keepIds: string[] = []): Promise<BuilderItem[]> {
   const admin = createAdminClient();
-  const { data: items, error } = await admin
+  const query = admin
     .from("clothing_items")
-    .select("id, name, category, color, image_path, clothing_item_tags(tag)")
+    .select("id, name, category, subcategory, color, season, formality, image_path, clothing_item_tags(tag)")
     .eq("wardrobe_id", wardrobeId)
-    .eq("is_archived", false)
     .order("created_at", { ascending: false });
+  const { data: items, error } = await (keepIds.length > 0
+    ? query.or(`is_archived.eq.false,id.in.(${keepIds.join(",")})`)
+    : query.eq("is_archived", false));
   if (error) throw new Error(`wardrobe lookup failed: ${error.message}`);
 
   const urls = await signImageUrls(
@@ -37,7 +44,10 @@ export async function loadRequestWardrobe(wardrobeId: string): Promise<BuilderIt
     id: i.id,
     name: i.name,
     category: i.category,
+    subcategory: i.subcategory,
     color: i.color,
+    season: i.season,
+    formality: i.formality,
     tags: (i.clothing_item_tags as { tag: string }[]).map((t) => t.tag),
     imageUrl: i.image_path ? (urls.get(i.image_path) ?? null) : null,
   }));
@@ -49,6 +59,7 @@ export type SuggestionView = {
   notes: string | null;
   status: string;
   createdAt: string;
+  edited: boolean;
   author: Author;
   items: { slot: Slot; itemId: string; name: string; category: string; imageUrl: string | null }[];
   // Oldest like first.
@@ -76,6 +87,7 @@ type SuggestionRow = AuthorColumns & {
   notes: string | null;
   status: string;
   created_at: string;
+  edited_at: string | null;
   votes: (AuthorColumns & { created_at: string })[];
   outfit_suggestion_items: {
     slot: Slot;
@@ -89,7 +101,7 @@ export async function listSuggestions(requestId: string): Promise<SuggestionView
   const { data, error } = await admin
     .from("outfit_suggestions")
     .select(
-      `id, title, notes, status, created_at, ${AUTHOR_SELECT}, votes(created_at, ${AUTHOR_SELECT}), outfit_suggestion_items(slot, sort_order, clothing_items(id, name, category, image_path))`,
+      `id, title, notes, status, created_at, edited_at, ${AUTHOR_SELECT}, votes(created_at, ${AUTHOR_SELECT}), outfit_suggestion_items(slot, sort_order, clothing_items(id, name, category, image_path))`,
     )
     .eq("request_id", requestId)
     .order("created_at", { ascending: false })
@@ -107,6 +119,7 @@ export async function listSuggestions(requestId: string): Promise<SuggestionView
     notes: s.notes,
     status: s.status,
     createdAt: s.created_at,
+    edited: s.edited_at !== null,
     author: toAuthor(s),
     items: [...s.outfit_suggestion_items]
       .sort((a, b) => a.sort_order - b.sort_order)
@@ -119,6 +132,47 @@ export async function listSuggestions(requestId: string): Promise<SuggestionView
       })),
     likes: [...s.votes].sort((a, b) => a.created_at.localeCompare(b.created_at)).map(toAuthor),
   }));
+}
+
+export type SuggestionAuthor = { guestIdentityId: string } | { ownerId: string };
+
+// The column and value that identify who wrote a suggestion.
+export function suggestionAuthorKey(author: SuggestionAuthor): [string, string] {
+  return "guestIdentityId" in author
+    ? ["guest_identity_id", author.guestIdentityId]
+    : ["owner_id", author.ownerId];
+}
+
+export type EditableSuggestion = {
+  id: string;
+  title: string | null;
+  notes: string | null;
+  items: { slot: Slot; itemId: string }[];
+};
+
+// null when it isn't on this request or someone else wrote it.
+export async function loadOwnSuggestion(
+  requestId: string,
+  suggestionId: string,
+  author: SuggestionAuthor,
+): Promise<EditableSuggestion | null> {
+  const { data, error } = await createAdminClient()
+    .from("outfit_suggestions")
+    .select("id, title, notes, outfit_suggestion_items(slot, sort_order, clothing_item_id)")
+    .eq("id", suggestionId)
+    .eq("request_id", requestId)
+    .eq(...suggestionAuthorKey(author))
+    .maybeSingle();
+  if (error) throw new Error(`suggestion lookup failed: ${error.message}`);
+  if (!data) return null;
+  return {
+    id: data.id,
+    title: data.title,
+    notes: data.notes,
+    items: [...data.outfit_suggestion_items]
+      .sort((a, b) => a.sort_order - b.sort_order)
+      .map((i) => ({ slot: i.slot as Slot, itemId: i.clothing_item_id })),
+  };
 }
 
 export type CommentView = {

@@ -38,6 +38,12 @@ export function emptySelection(): Selection {
   return { top: [], bottom: [], shoes: [], outerwear: [], accessory: [], other: [] };
 }
 
+export function selectionOf(items: { slot: Slot; itemId: string }[]): Selection {
+  const selection = emptySelection();
+  for (const { slot, itemId } of items) selection[slot].push(itemId);
+  return selection;
+}
+
 /**
  * Puts an item in a slot. A single-item slot swaps its item; a full multi-item
  * slot refuses. An item already elsewhere moves rather than appearing twice.

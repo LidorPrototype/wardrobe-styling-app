@@ -114,12 +114,22 @@ export async function SuggestionList({
                           : t("byOwner")}
                       {" · "}
                       {format.relativeTime(new Date(s.createdAt), now)}
+                      {s.edited && ` · ${tActivity("edited")}`}
                     </p>
                   </div>
                   {!finished && mine && (
-                    <DeleteSuggestionButton
-                      action={(asGuest ? deleteGuestSuggestion : deleteOwnerSuggestion).bind(null, locale, requestId, s.id)}
-                    />
+                    <div className="flex items-center gap-3">
+                      <Link
+                        href={`${basePath}/suggest/${s.id}`}
+                        aria-label={t("editNamed", { title: s.title ?? t("untitled") })}
+                        className="text-xs text-zinc-600 underline dark:text-zinc-400"
+                      >
+                        {t("edit")}
+                      </Link>
+                      <DeleteSuggestionButton
+                        action={(asGuest ? deleteGuestSuggestion : deleteOwnerSuggestion).bind(null, locale, requestId, s.id)}
+                      />
+                    </div>
                   )}
                 </div>
 

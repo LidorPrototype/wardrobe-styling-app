@@ -127,7 +127,10 @@
       "uploadFailed": "Upload failed. Please try again.",
       "saveFailed": "Could not save the item. Please try again.",
       "notFound": "Item not found."
-    }
+    },
+    "usedInOutfits": "{count, plural, one {This item is in # outfit suggestion. Deleting it removes it from that outfit.} other {This item is in # outfit suggestions. Deleting it removes it from all of them.}}",
+    "emptiesOutfits": "{count, plural, one {# outfit has nothing else in it, so it will be deleted too, with its likes and comments.} other {# outfits have nothing else in them, so they will be deleted too, with their likes and comments.}}",
+    "archiveInstead": "To hide the item but keep those outfits, archive it instead."
   },
   "requests": {
     "title": "Styling requests",
@@ -238,10 +241,6 @@
     "outfit": "Outfit",
     "wardrobe": "Wardrobe",
     "emptyWardrobe": "There's nothing in this wardrobe yet.",
-    "filterCategory": "Filter by category",
-    "allCategories": "All categories",
-    "filterTag": "Filter by tag",
-    "allTags": "All tags",
     "addTo": "Add to {slot}",
     "swapInto": "Swap into {slot}",
     "slotFull": "{slot} is full",
@@ -266,11 +265,36 @@
       "invalidItem": "One of the items isn't available anymore. Please rebuild the outfit.",
       "tooLong": "The title or notes are too long.",
       "notSignedIn": "You're not signed in to this request anymore.",
-      "requestFinished": "This request is finished, so it can't take new suggestions.",
-      "saveFailed": "Couldn't save the suggestion. Please try again."
+      "requestFinished": "This request is finished, so its outfits can't be added or changed.",
+      "saveFailed": "Couldn't save the suggestion. Please try again.",
+      "suggestionGone": "This outfit was deleted, so it can't be changed."
     },
     "figureLabel": "Outfit preview",
-    "headAlt": "The person being styled"
+    "headAlt": "The person being styled",
+    "filters": {
+      "label": {
+        "category": "Filter by category",
+        "subcategory": "Filter by subcategory",
+        "color": "Filter by color",
+        "season": "Filter by season",
+        "formality": "Filter by formality",
+        "tag": "Filter by tag"
+      },
+      "all": {
+        "category": "All categories",
+        "subcategory": "All subcategories",
+        "color": "All colors",
+        "season": "All seasons",
+        "formality": "Any formality",
+        "tag": "All tags"
+      },
+      "clear": "Clear filters"
+    },
+    "noMatches": "No clothes match these filters.",
+    "edit": "Edit",
+    "editNamed": "Edit {title}",
+    "editTitle": "Edit outfit",
+    "saveChanges": "Save changes"
   },
   "activity": {
     "like": "Like",

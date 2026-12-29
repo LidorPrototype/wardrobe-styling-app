@@ -11,6 +11,7 @@ import {
   isSlotFull,
   NOTES_MAX,
   removeItem,
+  selectionOf,
   SLOT_CAPACITY,
   SLOTS,
   TITLE_MAX,
@@ -18,8 +19,10 @@ import {
   type Slot,
 } from "@/lib/suggestions/rules";
 import type { SuggestionFormState } from "@/lib/actions/suggestions";
-import type { BuilderItem } from "@/lib/suggestions/data";
+import { matchesFilters, NO_FILTERS, type Filters } from "@/lib/suggestions/filters";
+import type { BuilderItem, EditableSuggestion } from "@/lib/suggestions/data";
 import type { FigureItem } from "@/lib/suggestions/figure";
+import { BuilderFilters } from "@/components/suggestions/BuilderFilters";
 import { OutfitFigure } from "@/components/suggestions/OutfitFigure";
 
 export function OutfitBuilder({
@@ -27,21 +30,24 @@ export function OutfitBuilder({
   headUrl,
   action,
   cancelHref,
+  editing,
 }: {
   items: BuilderItem[];
   headUrl: string | null;
   action: (state: SuggestionFormState, formData: FormData) => Promise<SuggestionFormState>;
   cancelHref: string;
+  // The suggestion being changed; without it the builder makes a new one.
+  editing?: EditableSuggestion;
 }) {
   const t = useTranslations("suggestions");
   const tSlot = useTranslations("enums.slot");
-  const tCategory = useTranslations("enums.category");
   const tErrors = useTranslations("suggestions.errors");
   const [state, formAction, pending] = useActionState(action, undefined);
 
-  const [selection, setSelection] = useState<Selection>(emptySelection);
-  const [category, setCategory] = useState("");
-  const [tag, setTag] = useState("");
+  const [selection, setSelection] = useState<Selection>(() =>
+    editing ? selectionOf(editing.items) : emptySelection(),
+  );
+  const [filters, setFilters] = useState<Filters>(NO_FILTERS);
   const [dragOver, setDragOver] = useState<Slot | null>(null);
 
   const byId = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
@@ -54,23 +60,22 @@ export function OutfitBuilder({
     }),
   );
 
-  const categories = [...new Set(items.map((i) => i.category))];
-  const tags = [...new Set(items.flatMap((i) => i.tags))].sort((a, b) => a.localeCompare(b));
-  const visible = items.filter(
-    (i) => (!category || i.category === category) && (!tag || i.tags.includes(tag)),
-  );
+  const visible = items.filter((i) => matchesFilters(i, filters));
 
   const selectClass =
     "rounded-md border border-zinc-300 bg-white px-2 py-1.5 text-sm text-zinc-950 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50";
 
   return (
-    <form action={formAction} className="flex flex-col gap-6 lg:grid lg:grid-cols-[18rem_1fr] lg:items-start">
-      {SLOTS.flatMap((slot) =>
-        selection[slot].map((id) => <input key={id} type="hidden" name="item" value={`${slot}:${id}`} />),
-      )}
-
+    <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[18rem_1fr] lg:items-start">
       {/* On phones the wardrobe comes first: picking items is the main task. */}
-      <section className="order-2 flex flex-col gap-3 lg:sticky lg:top-4 lg:order-none" aria-label={t("outfit")}>
+      <form
+        action={formAction}
+        aria-label={t("outfit")}
+        className="order-2 flex flex-col gap-3 lg:sticky lg:top-4 lg:order-none"
+      >
+        {SLOTS.flatMap((slot) =>
+          selection[slot].map((id) => <input key={id} type="hidden" name="item" value={`${slot}:${id}`} />),
+        )}
         <h2 className="font-medium text-zinc-950 dark:text-zinc-50">{t("outfit")}</h2>
         <div className="rounded-lg bg-zinc-50 p-3 dark:bg-zinc-900">
           <OutfitFigure headUrl={headUrl} items={figureItems} showEmpty />
@@ -124,11 +129,11 @@ export function OutfitBuilder({
 
         <label className="flex flex-col gap-1 text-sm">
           <span className="text-zinc-700 dark:text-zinc-300">{t("titleField")}</span>
-          <input name="title" defaultValue={state?.values?.title ?? ""} maxLength={TITLE_MAX} placeholder={t("titlePlaceholder")} className={selectClass} />
+          <input name="title" defaultValue={state?.values?.title ?? editing?.title ?? ""} maxLength={TITLE_MAX} placeholder={t("titlePlaceholder")} className={selectClass} />
         </label>
         <label className="flex flex-col gap-1 text-sm">
           <span className="text-zinc-700 dark:text-zinc-300">{t("notesField")}</span>
-          <textarea name="notes" defaultValue={state?.values?.notes ?? ""} rows={3} maxLength={NOTES_MAX} placeholder={t("notesPlaceholder")} className={selectClass} />
+          <textarea name="notes" defaultValue={state?.values?.notes ?? editing?.notes ?? ""} rows={3} maxLength={NOTES_MAX} placeholder={t("notesPlaceholder")} className={selectClass} />
         </label>
 
         {state?.error && (
@@ -143,40 +148,26 @@ export function OutfitBuilder({
             disabled={pending || selectedCount === 0}
             className="rounded-md bg-zinc-950 px-4 py-2 font-medium text-white disabled:opacity-50 dark:bg-zinc-50 dark:text-zinc-950"
           >
-            {pending ? t("submitting") : t("submit")}
+            {pending ? t("submitting") : editing ? t("saveChanges") : t("submit")}
           </button>
           <Link href={cancelHref} className="text-sm text-zinc-600 underline dark:text-zinc-400">
             {t("cancel")}
           </Link>
         </div>
-      </section>
+      </form>
 
+      {/* Outside the form: React resets a form's dropdowns after each submit. */}
       <section className="flex flex-col gap-3" aria-label={t("wardrobe")}>
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="me-auto font-medium text-zinc-950 dark:text-zinc-50">{t("wardrobe")}</h2>
-          <select aria-label={t("filterCategory")} value={category} onChange={(e) => setCategory(e.target.value)} className={selectClass}>
-            <option value="">{t("allCategories")}</option>
-            {categories.map((c) => (
-              <option key={c} value={c}>
-                {tCategory(c)}
-              </option>
-            ))}
-          </select>
-          {tags.length > 0 && (
-            <select aria-label={t("filterTag")} value={tag} onChange={(e) => setTag(e.target.value)} className={selectClass}>
-              <option value="">{t("allTags")}</option>
-              {tags.map((x) => (
-                <option key={x} value={x}>
-                  {x}
-                </option>
-              ))}
-            </select>
-          )}
-        </div>
+        <h2 className="font-medium text-zinc-950 dark:text-zinc-50">{t("wardrobe")}</h2>
+        <BuilderFilters items={items} filters={filters} onChange={setFilters} />
 
         {items.length === 0 ? (
           <p className="rounded-lg border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-500 dark:border-zinc-700">
             {t("emptyWardrobe")}
+          </p>
+        ) : visible.length === 0 ? (
+          <p className="rounded-lg border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-500 dark:border-zinc-700">
+            {t("noMatches")}
           </p>
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
@@ -232,6 +223,6 @@ export function OutfitBuilder({
           </div>
         )}
       </section>
-    </form>
+    </div>
   );
 }

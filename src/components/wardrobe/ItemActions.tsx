@@ -3,7 +3,7 @@
 import { useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/lib/i18n/routing";
-import { deleteClothingItem, setArchived } from "@/lib/actions/wardrobe";
+import { countItemOutfits, deleteClothingItem, setArchived } from "@/lib/actions/wardrobe";
 
 export function ItemActions({
   locale,
@@ -18,6 +18,17 @@ export function ItemActions({
   const tCommon = useTranslations("common");
   const [pending, startTransition] = useTransition();
 
+  async function confirmAndDelete() {
+    const { used, emptied } = await countItemOutfits(locale, itemId);
+    const warning = [
+      used > 0 && t("usedInOutfits", { count: used }),
+      emptied > 0 && t("emptiesOutfits", { count: emptied }),
+      used > 0 && !isArchived && t("archiveInstead"),
+      t("confirmDelete"),
+    ];
+    if (window.confirm(warning.filter(Boolean).join("\n\n"))) await deleteClothingItem(locale, itemId);
+  }
+
   return (
     <div className="flex flex-wrap items-center gap-3 text-xs">
       <Link
@@ -31,9 +42,7 @@ export function ItemActions({
         type="button"
         disabled={pending}
         onClick={() =>
-          startTransition(() => {
-            void setArchived(locale, itemId, !isArchived);
-          })
+          startTransition(() => setArchived(locale, itemId, !isArchived))
         }
         className="text-zinc-600 underline disabled:opacity-50 dark:text-zinc-400"
       >
@@ -43,12 +52,7 @@ export function ItemActions({
       <button
         type="button"
         disabled={pending}
-        onClick={() => {
-          if (!window.confirm(t("confirmDelete"))) return;
-          startTransition(() => {
-            void deleteClothingItem(locale, itemId);
-          });
-        }}
+        onClick={() => startTransition(confirmAndDelete)}
         className="text-red-600 underline disabled:opacity-50"
       >
         {tCommon("delete")}
