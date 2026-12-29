@@ -101,7 +101,7 @@ export function OutfitBuilder({
                   : "border-dashed border-zinc-300 dark:border-zinc-700"
               }`}
             >
-              <span className="text-xs text-zinc-500">
+              <span className="text-xs text-zinc-500 dark:text-zinc-400">
                 {tSlot(slot)}
                 {SLOT_CAPACITY[slot] > 1 && ` (${selection[slot].length}/${SLOT_CAPACITY[slot]})`}
               </span>
@@ -115,7 +115,7 @@ export function OutfitBuilder({
                         type="button"
                         onClick={() => setSelection((s) => removeItem(s, id))}
                         aria-label={t("removeItem", { name: item.name })}
-                        className="px-1 text-zinc-500 hover:text-zinc-950 dark:hover:text-zinc-50"
+                        className="px-1 text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50"
                       >
                         ×
                       </button>
@@ -137,7 +137,7 @@ export function OutfitBuilder({
         </label>
 
         {state?.error && (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-sm text-red-600 dark:text-red-400">
             {tErrors(state.error)}
           </p>
         )}
@@ -162,11 +162,11 @@ export function OutfitBuilder({
         <BuilderFilters items={items} filters={filters} onChange={setFilters} />
 
         {items.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-500 dark:border-zinc-700">
+          <p className="rounded-lg border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-500 dark:text-zinc-400 dark:border-zinc-700">
             {t("emptyWardrobe")}
           </p>
         ) : visible.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-500 dark:border-zinc-700">
+          <p className="rounded-lg border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-500 dark:text-zinc-400 dark:border-zinc-700">
             {t("noMatches")}
           </p>
         ) : (

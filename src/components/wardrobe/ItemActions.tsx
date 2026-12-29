@@ -53,7 +53,7 @@ export function ItemActions({
         type="button"
         disabled={pending}
         onClick={() => startTransition(confirmAndDelete)}
-        className="text-red-600 underline disabled:opacity-50"
+        className="text-red-600 dark:text-red-400 underline disabled:opacity-50"
       >
         {tCommon("delete")}
       </button>

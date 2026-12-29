@@ -84,7 +84,7 @@ export default async function GuestRequestPage({
       <section className="flex flex-col gap-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
         <div>
           <h2 className="font-medium text-zinc-950 dark:text-zinc-50">{tActivity("discussion")}</h2>
-          <p className="text-sm text-zinc-500">{tActivity("discussionHint")}</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">{tActivity("discussionHint")}</p>
         </div>
         <CommentThread
           comments={comments.filter((c) => c.suggestionId === null)}

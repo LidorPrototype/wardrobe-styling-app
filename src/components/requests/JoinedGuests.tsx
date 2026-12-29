@@ -14,13 +14,13 @@ export async function JoinedGuests({
     <div className="flex flex-col gap-1 text-sm">
       <h3 className="text-zinc-700 dark:text-zinc-300">{t("joinedTitle", { count: guests.length })}</h3>
       {guests.length === 0 ? (
-        <p className="text-xs text-zinc-500">{t("joinedEmpty")}</p>
+        <p className="text-xs text-zinc-500 dark:text-zinc-400">{t("joinedEmpty")}</p>
       ) : (
         <ul className="flex flex-col gap-1">
           {guests.map((g) => (
             <li key={g.id} className="flex justify-between gap-3">
               <span className="text-zinc-950 dark:text-zinc-50">{g.nickname}</span>
-              <span className="text-xs text-zinc-500">
+              <span className="text-xs text-zinc-500 dark:text-zinc-400">
                 {t("joinedWhen", { when: format.relativeTime(new Date(g.created_at), now) })}
               </span>
             </li>

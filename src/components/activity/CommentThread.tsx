@@ -52,7 +52,7 @@ export async function CommentThread({
   return (
     <div className="flex flex-col gap-3">
       {items.length === 0 ? (
-        <p className="text-sm text-zinc-500">{t("noComments")}</p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("noComments")}</p>
       ) : (
         <ul className="flex flex-col gap-3">
           {items.map(({ comment: c, author, meta }) => (

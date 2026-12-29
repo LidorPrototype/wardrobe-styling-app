@@ -48,7 +48,7 @@ export default async function OwnerSuggestPage({
         >
           <BackArrow /> {tRequests("backToRequest")}
         </Link>
-        <p className="mt-2 text-sm text-zinc-500">{request.title}</p>
+        <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">{request.title}</p>
         <h1 className="text-2xl font-semibold text-zinc-950 dark:text-zinc-50">{t("builderTitle")}</h1>
       </div>
       <OutfitBuilder

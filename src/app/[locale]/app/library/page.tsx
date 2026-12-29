@@ -28,7 +28,7 @@ export default async function LibraryPage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-zinc-950 dark:text-zinc-50">{t("title")}</h1>
-          <p className="text-sm text-zinc-500">{t("subtitle")}</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("subtitle")}</p>
         </div>
         <Link
           href="/app/library/groups"
@@ -58,7 +58,7 @@ export default async function LibraryPage({
       {entries.length === 0 ? (
         <div className="rounded-lg border border-dashed border-zinc-300 p-10 text-center dark:border-zinc-700">
           <p className="text-zinc-700 dark:text-zinc-300">{filter ? t("emptyFiltered") : t("empty")}</p>
-          <p className="mt-1 text-sm text-zinc-500">{t("emptyHint")}</p>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{t("emptyHint")}</p>
         </div>
       ) : (
         <LibraryEntryGrid entries={entries} headUrl={headUrl} />

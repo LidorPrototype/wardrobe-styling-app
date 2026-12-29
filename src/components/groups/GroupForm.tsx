@@ -25,7 +25,7 @@ export function GroupForm({
   return (
     <form action={formAction} className="flex flex-col gap-3">
       {state?.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {t(`errors.${state.error}`)}
         </p>
       )}

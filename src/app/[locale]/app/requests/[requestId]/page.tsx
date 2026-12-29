@@ -6,7 +6,7 @@ import { Link } from "@/lib/i18n/routing";
 import { requireUser } from "@/lib/auth/requireUser";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { signImageUrls } from "@/lib/wardrobe/images";
+import { signThumbnailUrls } from "@/lib/wardrobe/images";
 import { EVENT_TIME_ZONE, toFormattableDate } from "@/lib/requests/eventDate";
 import { RequestActions } from "@/components/requests/RequestActions";
 import { RequestStatusBadge } from "@/components/requests/RequestStatusBadge";
@@ -92,7 +92,7 @@ export default async function RequestDetailPage({
   ]);
   const libraryCounts = await countLibraryEntries(suggestions.map((s) => s.id));
 
-  const urlMap = await signImageUrls(wardrobeItems.map((i) => i.image_path));
+  const urlMap = await signThumbnailUrls(wardrobeItems.map((i) => i.image_path));
 
   const eventDate = toFormattableDate(request.event_at);
   const finished = request.status === "finished";
@@ -122,7 +122,7 @@ export default async function RequestDetailPage({
 
       <dl className="grid gap-4 sm:grid-cols-2">
         <div>
-          <dt className="text-xs uppercase tracking-wide text-zinc-500">
+          <dt className="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
             {t("occasion")}
           </dt>
           <dd className="text-zinc-950 dark:text-zinc-50">
@@ -130,7 +130,7 @@ export default async function RequestDetailPage({
           </dd>
         </div>
         <div>
-          <dt className="text-xs uppercase tracking-wide text-zinc-500">
+          <dt className="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
             {t("eventAt")}
           </dt>
           <dd className="text-zinc-950 dark:text-zinc-50">
@@ -144,7 +144,7 @@ export default async function RequestDetailPage({
           </dd>
         </div>
         <div className="sm:col-span-2">
-          <dt className="text-xs uppercase tracking-wide text-zinc-500">
+          <dt className="text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
             {t("notes")}
           </dt>
           <dd className="whitespace-pre-line text-zinc-950 dark:text-zinc-50">
@@ -199,7 +199,7 @@ export default async function RequestDetailPage({
       <section className="flex flex-col gap-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
         <div>
           <h2 className="font-medium text-zinc-950 dark:text-zinc-50">{tActivity("discussion")}</h2>
-          <p className="text-sm text-zinc-500">{tActivity("discussionHint")}</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">{tActivity("discussionHint")}</p>
         </div>
         <CommentThread
           comments={comments.filter((c) => c.suggestionId === null)}
@@ -216,11 +216,11 @@ export default async function RequestDetailPage({
           <h2 className="font-medium text-zinc-950 dark:text-zinc-50">
             {t("availableItems")}
           </h2>
-          <p className="text-sm text-zinc-500">{t("availableItemsHint")}</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("availableItemsHint")}</p>
         </div>
 
         {wardrobeItems.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-500 dark:border-zinc-700">
+          <p className="rounded-lg border border-dashed border-zinc-300 p-6 text-center text-sm text-zinc-500 dark:text-zinc-400 dark:border-zinc-700">
             {t("noWardrobeItems")}
           </p>
         ) : (

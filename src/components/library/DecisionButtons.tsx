@@ -19,7 +19,7 @@ export function DecisionButtons({
 
   return (
     <div className={`flex flex-wrap items-center gap-2 text-sm ${pending ? "opacity-50" : ""}`}>
-      <span className="text-xs text-zinc-500">{t("decide")}</span>
+      <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("decide")}</span>
       {ACTIONS.map((decision) => (
         <button
           key={decision}

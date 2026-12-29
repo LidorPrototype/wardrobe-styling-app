@@ -35,12 +35,12 @@ export function TagInput({ defaultTags = [] }: { defaultTags?: string[] }) {
     <div className="flex flex-col gap-1 text-sm">
       <span className="text-zinc-700 dark:text-zinc-300">
         {t("tags")}
-        <span className="ms-1 text-xs text-zinc-400">
+        <span className="ms-1 text-xs text-zinc-500 dark:text-zinc-400">
           ({tCommon("optional")})
         </span>
       </span>
 
-      <div className="flex flex-wrap items-center gap-2 rounded-md border border-zinc-300 bg-white px-2 py-2 dark:border-zinc-700 dark:bg-zinc-900">
+      <div className="flex flex-wrap items-center gap-2 rounded-md border border-zinc-300 bg-white px-2 py-2 focus-within:border-zinc-950 focus-within:ring-1 focus-within:ring-zinc-950 dark:border-zinc-700 dark:bg-zinc-900 dark:focus-within:border-zinc-50 dark:focus-within:ring-zinc-50">
         {tags.map((tag) => (
           <span
             key={tag}
@@ -51,7 +51,7 @@ export function TagInput({ defaultTags = [] }: { defaultTags?: string[] }) {
               type="button"
               onClick={() => setTags(tags.filter((x) => x !== tag))}
               aria-label={`${t("removeTag")}: ${tag}`}
-              className="text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-50"
+              className="text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50"
             >
               ×
             </button>
@@ -60,6 +60,8 @@ export function TagInput({ defaultTags = [] }: { defaultTags?: string[] }) {
         ))}
         <input
           type="text"
+          aria-label={t("tags")}
+          aria-describedby="tags-hint"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -68,7 +70,7 @@ export function TagInput({ defaultTags = [] }: { defaultTags?: string[] }) {
           className="min-w-32 flex-1 bg-transparent px-1 py-0.5 text-zinc-950 outline-none dark:text-zinc-50"
         />
       </div>
-      <span className="text-xs text-zinc-400">{t("tagsHint")}</span>
+      <span id="tags-hint" className="text-xs text-zinc-500 dark:text-zinc-400">{t("tagsHint")}</span>
     </div>
   );
 }

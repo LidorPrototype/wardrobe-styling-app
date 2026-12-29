@@ -81,7 +81,7 @@ export default async function HomePage({
               className="flex h-full flex-col rounded-lg border border-zinc-200 p-4 hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600"
             >
               <span className="text-2xl font-semibold text-zinc-950 dark:text-zinc-50">{tile.count}</span>
-              <span className="text-sm text-zinc-500">{t(`counts.${tile.key}`)}</span>
+              <span className="text-sm text-zinc-500 dark:text-zinc-400">{t(`counts.${tile.key}`)}</span>
             </Link>
           </li>
         ))}

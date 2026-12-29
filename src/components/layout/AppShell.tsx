@@ -48,12 +48,12 @@ export async function AppShell({
         <div className="hidden items-center gap-4 md:flex">
           <LanguageSwitcher />
           {userEmail && (
-            <span className="hidden max-w-60 truncate text-sm text-zinc-500 lg:inline">{userEmail}</span>
+            <span className="hidden max-w-60 truncate text-sm text-zinc-500 dark:text-zinc-400 lg:inline">{userEmail}</span>
           )}
           {logoutButton}
         </div>
         <MobileMenu items={navItems}>
-          {userEmail && <span className="w-full truncate text-sm text-zinc-500">{userEmail}</span>}
+          {userEmail && <span className="w-full truncate text-sm text-zinc-500 dark:text-zinc-400">{userEmail}</span>}
           <LanguageSwitcher />
           {logoutButton}
         </MobileMenu>

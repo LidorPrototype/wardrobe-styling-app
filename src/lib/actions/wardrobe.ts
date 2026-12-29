@@ -11,8 +11,8 @@ import {
   validateImage,
   type WardrobeFormState,
 } from "@/lib/validation/wardrobe";
-
-const BUCKET = "wardrobe-items";
+import { WARDROBE_BUCKET } from "@/lib/wardrobe/images";
+import { removePhoto, storePhoto } from "@/lib/wardrobe/photos";
 
 // React resets the form after an action; echoing values keeps a failed submit's input.
 function echo(formData: FormData): Record<string, string | string[]> {
@@ -100,14 +100,11 @@ export async function createClothingItem(
   }
 
   const path = `${user.id}/${wardrobe.id}/${item.id}/original.${imageExtension(image!.type)}`;
-  const { error: uploadError } = await supabase.storage
-    .from(BUCKET)
-    .upload(path, image!, { contentType: image!.type, upsert: true });
-
+  const uploadError = await storePhoto(supabase, path, image!);
   if (uploadError) {
     // Don't leave a row pointing at an image that was never stored.
     await supabase.from("clothing_items").delete().eq("id", item.id);
-    return { error: "uploadFailed", values };
+    return { fieldErrors: { image: uploadError }, values };
   }
 
   const { error: pathError } = await supabase
@@ -160,15 +157,14 @@ export async function updateClothingItem(
   let imagePath = existing.image_path;
   if (image && image.size > 0) {
     const path = `${user.id}/${existing.wardrobe_id}/${itemId}/original.${imageExtension(image.type)}`;
-    const { error: uploadError } = await supabase.storage
-      .from(BUCKET)
-      .upload(path, image, { contentType: image.type, upsert: true });
+    const uploadError = await storePhoto(supabase, path, image);
     if (uploadError) {
-      return { error: "uploadFailed", values };
+      return { fieldErrors: { image: uploadError }, values };
     }
-    // A different extension means a new object; drop the stale one.
+    // A different extension means a new object; drop the stale one. The
+    // thumbnail has one name, so it was replaced.
     if (existing.image_path && existing.image_path !== path) {
-      await supabase.storage.from(BUCKET).remove([existing.image_path]);
+      await supabase.storage.from(WARDROBE_BUCKET).remove([existing.image_path]);
     }
     imagePath = path;
   }
@@ -247,7 +243,7 @@ export async function deleteClothingItem(locale: string, itemId: string) {
 
   // Image first: an orphaned file is invisible, an orphaned row is not.
   if (item?.image_path) {
-    const { error } = await supabase.storage.from(BUCKET).remove([item.image_path]);
+    const { error } = await removePhoto(supabase, item.image_path);
     if (error) throw new Error(`could not delete item photo: ${error.message}`);
   }
 

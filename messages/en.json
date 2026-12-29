@@ -126,7 +126,8 @@
       "invalidValue": "Invalid value.",
       "uploadFailed": "Upload failed. Please try again.",
       "saveFailed": "Could not save the item. Please try again.",
-      "notFound": "Item not found."
+      "notFound": "Item not found.",
+      "imageUnreadable": "This file isn't a photo we can read. Try another one."
     },
     "usedInOutfits": "{count, plural, one {This item is in # outfit suggestion. Deleting it removes it from that outfit.} other {This item is in # outfit suggestions. Deleting it removes it from all of them.}}",
     "emptiesOutfits": "{count, plural, one {# outfit has nothing else in it, so it will be deleted too, with its likes and comments.} other {# outfits have nothing else in them, so they will be deleted too, with their likes and comments.}}",
@@ -298,7 +299,6 @@
   },
   "activity": {
     "like": "Like",
-    "unlike": "Remove like",
     "cannotLike": "You can't like your own outfit",
     "likersMore": "{names} and {count} more",
     "sortLabel": "Sort suggestions",

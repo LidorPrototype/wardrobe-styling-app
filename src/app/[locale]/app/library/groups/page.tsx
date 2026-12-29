@@ -19,13 +19,13 @@ export default async function GroupsPage({ params }: { params: Promise<{ locale:
           <BackArrow /> {t("backToLibrary")}
         </Link>
         <h1 className="mt-2 text-2xl font-semibold text-zinc-950 dark:text-zinc-50">{t("title")}</h1>
-        <p className="text-sm text-zinc-500">{t("subtitle")}</p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("subtitle")}</p>
       </div>
 
       {groups.length === 0 ? (
         <div className="rounded-lg border border-dashed border-zinc-300 p-10 text-center dark:border-zinc-700">
           <p className="text-zinc-700 dark:text-zinc-300">{t("empty")}</p>
-          <p className="mt-1 text-sm text-zinc-500">{t("emptyHint")}</p>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{t("emptyHint")}</p>
         </div>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -37,7 +37,7 @@ export default async function GroupsPage({ params }: { params: Promise<{ locale:
               >
                 <span className="font-medium text-zinc-950 dark:text-zinc-50">{g.name}</span>
                 {g.description && <span className="text-sm text-zinc-600 dark:text-zinc-400">{g.description}</span>}
-                <span className="text-xs text-zinc-500">{t("outfitCount", { count: g.entryCount })}</span>
+                <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("outfitCount", { count: g.entryCount })}</span>
               </Link>
             </li>
           ))}

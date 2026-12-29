@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { parseDisplayName } from "@/lib/profile/displayName";
 import { imageExtension, validateImage } from "@/lib/validation/wardrobe";
 import { WARDROBE_BUCKET } from "@/lib/wardrobe/images";
+import { removePhoto, storePhoto } from "@/lib/wardrobe/photos";
 
 export async function updateDisplayName(
   locale: string,
@@ -50,10 +51,8 @@ export async function uploadHeadPhoto(
   if (readError) return { error: "uploadFailed" };
 
   const path = `${user.id}/profile/head.${imageExtension(photo!.type)}`;
-  const { error: uploadError } = await supabase.storage
-    .from(WARDROBE_BUCKET)
-    .upload(path, photo!, { contentType: photo!.type, upsert: true });
-  if (uploadError) return { error: "uploadFailed" };
+  const uploadError = await storePhoto(supabase, path, photo!);
+  if (uploadError) return { error: uploadError };
 
   const { error: updateError } = await supabase
     .from("profiles")
@@ -61,7 +60,8 @@ export async function uploadHeadPhoto(
     .eq("id", user.id);
   if (updateError) return { error: "uploadFailed" };
 
-  // A different extension is a different object; drop the stale one.
+  // A different extension is a different object; drop the stale one. The
+  // thumbnail has one name, so it was replaced.
   if (profile.head_photo_path && profile.head_photo_path !== path) {
     await supabase.storage.from(WARDROBE_BUCKET).remove([profile.head_photo_path]);
   }
@@ -85,7 +85,7 @@ export async function removeHeadPhoto(locale: string) {
   // Unlink first: a stray file is invisible, a link to a missing file is not.
   const { error: updateError } = await supabase.from("profiles").update({ head_photo_path: null }).eq("id", user.id);
   if (updateError) throw new Error(`could not remove head photo: ${updateError.message}`);
-  await supabase.storage.from(WARDROBE_BUCKET).remove([profile.head_photo_path]);
+  await removePhoto(supabase, profile.head_photo_path);
 
   revalidatePath(`/${locale}/app`, "layout");
 }

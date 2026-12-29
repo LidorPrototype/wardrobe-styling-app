@@ -15,7 +15,7 @@ export function DeleteGroupButton({ action }: { action: () => Promise<void> }) {
         if (!window.confirm(t("confirmDelete"))) return;
         startTransition(() => action());
       }}
-      className="text-sm text-red-600 underline disabled:opacity-50"
+      className="text-sm text-red-600 dark:text-red-400 underline disabled:opacity-50"
     >
       {t("delete")}
     </button>

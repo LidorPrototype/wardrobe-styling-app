@@ -12,7 +12,7 @@ import {
   subcategoriesFor,
 } from "@/lib/enums/clothing";
 import { createClothingItem, updateClothingItem } from "@/lib/actions/wardrobe";
-import type { WardrobeFormState } from "@/lib/validation/wardrobe";
+import { validateImage, type WardrobeFormState } from "@/lib/validation/wardrobe";
 import { EnumSelect } from "@/components/wardrobe/EnumSelect";
 import { TagInput } from "@/components/wardrobe/TagInput";
 
@@ -80,7 +80,7 @@ export function ClothingItemForm({
   return (
     <form action={formAction} className="flex max-w-2xl flex-col gap-5">
       {state?.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {tErrors(state.error)}
         </p>
       )}
@@ -89,7 +89,7 @@ export function ClothingItemForm({
         <span className="text-zinc-700 dark:text-zinc-300">
           {t("image")}
           {itemId && (
-            <span className="ms-1 text-xs text-zinc-400">
+            <span className="ms-1 text-xs text-zinc-500 dark:text-zinc-400">
               ({tCommon("optional")})
             </span>
           )}
@@ -101,13 +101,18 @@ export function ClothingItemForm({
           required={!itemId}
           onChange={(e) => {
             const file = e.target.files?.[0];
-            setPreview(file ? URL.createObjectURL(file) : null);
+            // Blocks submitting: the server drops a far-too-large upload
+            // before it can answer with this message.
+            const invalid = file ? validateImage(file, { required: false }) : null;
+            e.target.setCustomValidity(invalid ? tErrors(invalid) : "");
+            if (invalid) e.target.reportValidity();
+            setPreview(file && !invalid ? URL.createObjectURL(file) : null);
           }}
           className={inputClass}
         />
-        <span className="text-xs text-zinc-400">{t("imageHint")}</span>
+        <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("imageHint")}</span>
         {err("image") && (
-          <span className="text-sm text-red-600">{err("image")}</span>
+          <span className="text-sm text-red-600 dark:text-red-400">{err("image")}</span>
         )}
         {(preview || existingImageUrl) && (
           <Image
@@ -131,7 +136,7 @@ export function ClothingItemForm({
           className={inputClass}
         />
         {err("name") && (
-          <span className="text-sm text-red-600">{err("name")}</span>
+          <span className="text-sm text-red-600 dark:text-red-400">{err("name")}</span>
         )}
       </label>
 
@@ -187,7 +192,7 @@ export function ClothingItemForm({
         <label className="flex flex-col gap-1 text-sm">
           <span className="text-zinc-700 dark:text-zinc-300">
             {t("brand")}
-            <span className="ms-1 text-xs text-zinc-400">
+            <span className="ms-1 text-xs text-zinc-500 dark:text-zinc-400">
               ({tCommon("optional")})
             </span>
           </span>
@@ -196,7 +201,7 @@ export function ClothingItemForm({
         <label className="flex flex-col gap-1 text-sm">
           <span className="text-zinc-700 dark:text-zinc-300">
             {t("size")}
-            <span className="ms-1 text-xs text-zinc-400">
+            <span className="ms-1 text-xs text-zinc-500 dark:text-zinc-400">
               ({tCommon("optional")})
             </span>
           </span>
@@ -209,7 +214,7 @@ export function ClothingItemForm({
       <label className="flex flex-col gap-1 text-sm">
         <span className="text-zinc-700 dark:text-zinc-300">
           {t("notes")}
-          <span className="ms-1 text-xs text-zinc-400">
+          <span className="ms-1 text-xs text-zinc-500 dark:text-zinc-400">
             ({tCommon("optional")})
           </span>
         </span>

@@ -26,7 +26,7 @@ export function LibraryEntryForm({
   return (
     <form action={formAction} className="flex flex-col gap-4">
       {state?.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {t(`errors.${state.error}`)}
         </p>
       )}
@@ -68,7 +68,7 @@ export function LibraryEntryForm({
             if (!window.confirm(t("confirmDelete"))) return;
             startDelete(() => deleteAction());
           }}
-          className="text-sm text-red-600 underline disabled:opacity-50"
+          className="text-sm text-red-600 dark:text-red-400 underline disabled:opacity-50"
         >
           {t("delete")}
         </button>

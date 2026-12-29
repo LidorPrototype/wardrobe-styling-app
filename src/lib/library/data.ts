@@ -1,7 +1,7 @@
 import "server-only";
 
 import { createClient } from "@/lib/supabase/server";
-import { signImageUrls } from "@/lib/wardrobe/images";
+import { signThumbnailUrls } from "@/lib/wardrobe/images";
 import type { Slot } from "@/lib/suggestions/rules";
 import type { LibraryStatus } from "@/lib/library/rules";
 
@@ -51,7 +51,7 @@ const ENTRY_SELECT =
   "id, title, notes, status, worn_on, created_at, source:outfit_suggestions(styling_requests(id, title)), outfit_group_memberships(outfit_groups(id, name)), outfit_library_items(id, item_name, item_category, slot, sort_order, clothing_items(image_path))";
 
 async function toViews(rows: EntryRow[]): Promise<LibraryEntryView[]> {
-  const urls = await signImageUrls(
+  const urls = await signThumbnailUrls(
     rows.flatMap((e) => e.outfit_library_items.map((i) => i.clothing_items?.image_path)),
   );
   return rows.map((e) => ({

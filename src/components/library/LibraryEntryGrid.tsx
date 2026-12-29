@@ -29,13 +29,13 @@ export async function LibraryEntryGrid({ entries, headUrl }: { entries: LibraryE
               <div>
                 <OutfitStatusBadge status={entry.status} />
               </div>
-              <span className="text-xs text-zinc-500">
+              <span className="text-xs text-zinc-500 dark:text-zinc-400">
                 {entry.wornOn
                   ? t("wornOn", { date: format.dateTime(calendarDate(entry.wornOn), { dateStyle: "medium", timeZone: "UTC" }) })
                   : t("savedOn", { date: format.dateTime(new Date(entry.createdAt), { dateStyle: "medium" }) })}
               </span>
               {entry.request && (
-                <span className="truncate text-xs text-zinc-500">{t("fromRequest", { title: entry.request.title })}</span>
+                <span className="truncate text-xs text-zinc-500 dark:text-zinc-400">{t("fromRequest", { title: entry.request.title })}</span>
               )}
               <GroupChips groups={entry.groups} />
             </div>

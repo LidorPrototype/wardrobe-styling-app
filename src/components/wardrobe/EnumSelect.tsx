@@ -43,7 +43,7 @@ export function EnumSelect({
       <span className="text-zinc-700 dark:text-zinc-300">
         {label}
         {!required && (
-          <span className="ms-1 text-xs text-zinc-400">
+          <span className="ms-1 text-xs text-zinc-500 dark:text-zinc-400">
             ({tCommon("optional")})
           </span>
         )}
@@ -61,7 +61,7 @@ export function EnumSelect({
           </option>
         ))}
       </select>
-      {error && <span className="text-sm text-red-600">{error}</span>}
+      {error && <span className="text-sm text-red-600 dark:text-red-400">{error}</span>}
     </label>
   );
 }

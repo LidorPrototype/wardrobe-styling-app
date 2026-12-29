@@ -49,7 +49,7 @@ export default async function LibraryEntryPage({
           </h1>
           <OutfitStatusBadge status={entry.status} />
         </div>
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">
           {t("savedOn", { date: format.dateTime(new Date(entry.createdAt), { dateStyle: "medium" }) })}
           {entry.request && (
             <>
@@ -72,10 +72,10 @@ export default async function LibraryEntryPage({
         <ul className="flex min-w-48 flex-1 flex-col gap-2 text-sm">
           {items.map((item) => (
             <li key={item.itemId} className="flex gap-2">
-              <span className="w-24 shrink-0 text-xs uppercase tracking-wide text-zinc-500">{tSlot(item.slot)}</span>
+              <span className="w-24 shrink-0 text-xs uppercase tracking-wide text-zinc-500 dark:text-zinc-400">{tSlot(item.slot)}</span>
               <span className="text-zinc-800 dark:text-zinc-200">
                 {item.name}
-                {item.deleted && <span className="ms-1 text-xs text-zinc-500">{t("itemDeleted")}</span>}
+                {item.deleted && <span className="ms-1 text-xs text-zinc-500 dark:text-zinc-400">{t("itemDeleted")}</span>}
               </span>
             </li>
           ))}
@@ -85,7 +85,7 @@ export default async function LibraryEntryPage({
       <section className="flex max-w-xl flex-col gap-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
         <div>
           <h2 className="font-medium text-zinc-950 dark:text-zinc-50">{tGroups("entryGroupsTitle")}</h2>
-          <p className="text-sm text-zinc-500">{tGroups("entryGroupsHint")}</p>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">{tGroups("entryGroupsHint")}</p>
         </div>
         <EntryGroupsForm
           groups={groups}

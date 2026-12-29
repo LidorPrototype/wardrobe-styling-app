@@ -26,7 +26,6 @@ export function LikeButton({
         type="button"
         disabled={!action || pending}
         aria-pressed={action ? optimistic.liked : undefined}
-        aria-label={optimistic.liked ? t("unlike") : t("like")}
         title={action ? undefined : t("cannotLike")}
         onClick={() =>
           action &&
@@ -52,9 +51,11 @@ export function LikeButton({
             strokeLinejoin="round"
           />
         </svg>
+        {/* aria-pressed says whether it's on. */}
+        <span className="sr-only">{t("like")}</span>
         <span>{optimistic.count}</span>
       </button>
-      {likers && <span className="truncate text-xs text-zinc-500">{likers}</span>}
+      {likers && <span className="truncate text-xs text-zinc-500 dark:text-zinc-400">{likers}</span>}
     </div>
   );
 }
