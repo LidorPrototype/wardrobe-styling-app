@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.11.0](https://github.com/LidorPrototype/wardrobe-styling-app/compare/v0.10.0...v0.11.0) (2026-12-29)
+
+
+### Features
+
+* edit outfits, more builder filters, safer item delete (Milestone 10b) ([#78](https://github.com/LidorPrototype/wardrobe-styling-app/issues/78)) ([a92eb63](https://github.com/LidorPrototype/wardrobe-styling-app/commit/a92eb634ba7379c32c26bb353177681cbfaa88a6))
+* owner home page and mobile menu (Milestone 10b) ([#75](https://github.com/LidorPrototype/wardrobe-styling-app/issues/75)) ([5938534](https://github.com/LidorPrototype/wardrobe-styling-app/commit/5938534d5056474deb621652a8ae127c657ecd9b))
+* photo thumbnails, larger uploads and accessibility fixes (Milestone 10b) ([#79](https://github.com/LidorPrototype/wardrobe-styling-app/issues/79)) ([3b8b623](https://github.com/LidorPrototype/wardrobe-styling-app/commit/3b8b623c44cb868d1d82991b09d092e7234f3210))
+
+
+### Dependencies
+
+* patch vulnerable vite, cross-spawn and minimatch ([#73](https://github.com/LidorPrototype/wardrobe-styling-app/issues/73)) ([e5aaba6](https://github.com/LidorPrototype/wardrobe-styling-app/commit/e5aaba63b9473049619a48c1f6d637704a8d7b12))
+
+
+### Documentation
+
+* add the security scope and refresh the Next.js agent notes ([#77](https://github.com/LidorPrototype/wardrobe-styling-app/issues/77)) ([0fba234](https://github.com/LidorPrototype/wardrobe-styling-app/commit/0fba23463cf5ba2f4e32f1f5e9f910c554f35a33))
+
 ## [0.10.0](https://github.com/LidorPrototype/wardrobe-styling-app/compare/v0.9.1...v0.10.0) (2026-12-28)
 
 
